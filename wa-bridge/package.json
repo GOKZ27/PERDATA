@@ -1,0 +1,18 @@
+{
+    "name": "perdata-wa-bridge",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Jembatan WhatsApp <-> PERDATA: meneruskan pesan masuk ke webhook Laravel dan mengirim balasannya.",
+    "engines": {
+        "node": ">=18"
+    },
+    "scripts": {
+        "start": "node bridge.js"
+    },
+    "dependencies": {
+        "@whiskeysockets/baileys": "^6.7.8",
+        "pino": "^9.4.0",
+        "qrcode-terminal": "^0.12.0"
+    }
+}

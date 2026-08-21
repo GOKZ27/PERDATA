@@ -10,13 +10,14 @@ Aplikasi pendataan dan manajemen operasional untuk perusahaan ISP (Internet Serv
 - **Inventaris** — Pelacakan alat & barang (jumlah, kondisi Baik/Perlu Perbaikan/Rusak, penanggung jawab).
 - **Operasional** — Penugasan teknisi (pasang baru, troubleshooting, maintenance) dengan status Selesai/Proses/Belum Dikerjakan.
 - **Rekap** — Laporan per-tab dengan stat cards, breakdown per kategori, progress bar, dan detail data. Mendukung export ke **Excel** dan **Word**.
+- **Bot WhatsApp** — Pendataan langsung dari chat: `absen hadir`, `tugas`, `selesai 1`, atau ketik `/` untuk menu interaktif. Data masuk ke database yang sama dengan aplikasi.
 
 ## Responsive Design
 
-Desktop dan mobile memiliki layout terpisah dengan UI/UX berbeda tetapi data identik:
-- **Desktop** — Sidebar pill-button, top bar, animasi fade-in/stagger pada dashboard home.
-- **Mobile** — Header gradient biru, bottom navigation floating pill, kartu-kartu.
-- Route `/` auto-detect device via User-Agent. Route `/desktop` dan `/mobile` untuk akses langsung.
+Satu layout responsif untuk semua perangkat — tidak ada view mobile terpisah:
+- **Sidebar** off-canvas (drawer + hamburger) di layar < lg, sidebar tetap di desktop.
+- **Modal** otomatis menjadi bottom-sheet di layar kecil.
+- Route `/` melayani dashboard yang sama untuk semua device (tanpa deteksi User-Agent).
 
 ## Tech Stack
 
@@ -47,22 +48,34 @@ composer test
 ./vendor/bin/pint
 ```
 
+Akun demo (dari seeder): **admin@perdata.id** / **admin123**
+
+### Bot WhatsApp (opsional)
+
+```bash
+# Terminal 2 (setelah composer dev)
+cd wa-bridge
+npm install          # sekali saja
+npm.cmd start        # scan QR dari WA yang nomornya terdaftar di data karyawan
+```
+
+Lalu chat nomor tersebut: `/` untuk menu, atau langsung `absen hadir`, `tugas`, `selesai 1`.
+
 ## Struktur
 
 ```
 resources/views/
 ├── layouts/
-│   ├── app.blade.php                  # Layout desktop (sidebar + top bar)
-│   ├── _modals.blade.php              # Modal partial desktop
-│   ├── mobile_app.blade.php           # Layout mobile (header + bottom nav)
-│   └── _mobile_modals.blade.php       # Modal partial mobile
-├── dashboard.blade.php                # Dashboard desktop (sidebar menu, 5 tab + rekap)
-└── mobile_dashboard.blade.php         # Dashboard mobile (bottom nav, hero, grid menu, rekap)
+│   ├── app.blade.php                  # Layout responsif tunggal (sidebar, header kaca, jam live)
+│   ├── _fx.blade.php                  # Efek presentasi (count-up angka, tilt kartu, ripple)
+│   └── _modals.blade.php              # Modal partial (overlay; bottom-sheet di layar kecil)
+├── dashboard.blade.php                # Dashboard (5 tab + rekap)
+└── auth/login.blade.php               # Halaman login (latar aurora + canvas network)
 
-routes/web.php                         # GET / (auto-detect), /desktop, /mobile
+routes/web.php                         # /login, / → dashboard (auth), /stats, CRUD API
 database/
-├── database.sqlite                    # SQLite database
-└── migrations/                        # 3 default migrations (users, cache, jobs)
+├── database.sqlite                    # SQLite database (gitignored)
+└── migrations/                        # users/cache/jobs + karyawan, absensi, operasional, inventaris
 ```
 
 ## Modul Aplikasi

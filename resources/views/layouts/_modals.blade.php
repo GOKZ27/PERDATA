@@ -11,7 +11,7 @@
      class="fixed inset-0 z-50 hidden lg:flex items-center justify-center p-4 bg-black/50">
     <div @click.away="showModalKaryawan = false"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-         class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 max-h-[85vh] overflow-y-auto">
+         class="bg-white rounded-2xl shadow-2xl ring-1 ring-slate-100 w-full max-w-md p-6 max-h-[85vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-5">
             <h4 class="text-lg font-bold text-gray-900" x-text="editingKaryawan ? 'Edit Karyawan' : 'Tambah Karyawan'"></h4>
             <button @click="showModalKaryawan = false" class="p-1.5 rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-600">
@@ -22,24 +22,24 @@
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Nama Lengkap</label>
                 <input x-model="formKaryawan.nama" type="text" required placeholder="Masukkan nama lengkap"
-                       class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1.5">NIK</label>
                     <input x-model="formKaryawan.nik" type="text" required placeholder="Nomor induk"
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1.5">No. HP</label>
                     <input x-model="formKaryawan.hp" type="text" required placeholder="08xxx"
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                 </div>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Jabatan</label>
                 <select x-model="formKaryawan.jabatan" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                     <option value="">Pilih Jabatan</option>
                     <option>Teknisi FO</option>
                     <option>Teknisi Jaringan</option>
@@ -51,9 +51,9 @@
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Status</label>
                 <select x-model="formKaryawan.status" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                     <option>Aktif</option>
-                    <option>Cut</option>
+                    <option>Cuti</option>
                     <option>Keluar</option>
                 </select>
             </div>
@@ -61,7 +61,7 @@
                 <button type="button" @click="showModalKaryawan = false"
                         class="px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-100 rounded-xl font-medium transition-colors">Batal</button>
                 <button type="submit"
-                        class="px-5 py-2.5 text-sm bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-semibold transition-colors">Simpan</button>
+                        class="px-5 py-2.5 text-sm bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-semibold shadow-md shadow-blue-500/30 transition-all hover:-translate-y-0.5">Simpan</button>
             </div>
         </form>
     </div>
@@ -113,7 +113,7 @@
             <select x-model="formKaryawan.status" required
                     class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
                 <option>Aktif</option>
-                <option>Cut</option>
+                <option>Cuti</option>
                 <option>Keluar</option>
             </select>
         </div>
@@ -132,7 +132,7 @@
      class="fixed inset-0 z-50 hidden lg:flex items-center justify-center p-4 bg-black/50">
     <div @click.away="showModalAbsensi = false"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-         class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+         class="bg-white rounded-2xl shadow-2xl ring-1 ring-slate-100 w-full max-w-md p-6">
         <div class="flex items-center justify-between mb-5">
             <h4 class="text-lg font-bold text-gray-900">Input Absensi</h4>
             <button @click="showModalAbsensi = false" class="p-1.5 rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-600">
@@ -142,11 +142,11 @@
         <form @submit.prevent="saveAbsensi()" class="space-y-4">
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Pilih Karyawan</label>
-                <select x-model="formAbsensi.nama" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                <select x-model="formAbsensi.karyawan_id" required
+                        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                     <option value="">-- Pilih Karyawan --</option>
                     <template x-for="k in karyawan.filter(x => x.status === 'Aktif')" :key="k.id">
-                        <option :value="k.nama" x-text="k.nama"></option>
+                        <option :value="k.id" x-text="k.nama"></option>
                     </template>
                 </select>
             </div>
@@ -154,18 +154,18 @@
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1.5">Tanggal</label>
                     <input x-model="formAbsensi.tanggal" type="date" required
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1.5">Jam Masuk</label>
                     <input x-model="formAbsensi.jam" type="time" required
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                 </div>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Status</label>
                 <select x-model="formAbsensi.status" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                     <option>Hadir</option>
                     <option>Izin</option>
                     <option>Sakit</option>
@@ -176,7 +176,7 @@
                 <button type="button" @click="showModalAbsensi = false"
                         class="px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-100 rounded-xl font-medium transition-colors">Batal</button>
                 <button type="submit"
-                        class="px-5 py-2.5 text-sm bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-semibold transition-colors">Simpan</button>
+                        class="px-5 py-2.5 text-sm bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-semibold shadow-md shadow-blue-500/30 transition-all hover:-translate-y-0.5">Simpan</button>
             </div>
         </form>
     </div>
@@ -196,11 +196,11 @@
     <form @submit.prevent="saveAbsensi()" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5">
         <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Karyawan</label>
-            <select x-model="formAbsensi.nama" required
+            <select x-model="formAbsensi.karyawan_id" required
                     class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
                 <option value="">-- Pilih Karyawan --</option>
                 <template x-for="k in karyawan.filter(x => x.status === 'Aktif')" :key="k.id">
-                    <option :value="k.nama" x-text="k.nama"></option>
+                    <option :value="k.id" x-text="k.nama"></option>
                 </template>
             </select>
         </div>
@@ -241,7 +241,7 @@
      class="fixed inset-0 z-50 hidden lg:flex items-center justify-center p-4 bg-black/50">
     <div @click.away="showModalInventaris = false"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-         class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+         class="bg-white rounded-2xl shadow-2xl ring-1 ring-slate-100 w-full max-w-md p-6">
         <div class="flex items-center justify-between mb-5">
             <h4 class="text-lg font-bold text-gray-900" x-text="editingInventaris ? 'Edit Alat' : 'Tambah Alat'"></h4>
             <button @click="showModalInventaris = false" class="p-1.5 rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-600">
@@ -252,18 +252,18 @@
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Nama Alat / Barang</label>
                 <input x-model="formInventaris.nama" type="text" required placeholder="Contoh: Splicer, OTDR"
-                       class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1.5">Jumlah</label>
                     <input x-model="formInventaris.jumlah" type="number" min="1" required
-                           class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-600 mb-1.5">Kondisi</label>
                     <select x-model="formInventaris.kondisi" required
-                            class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                         <option>Baik</option>
                         <option>Perlu Perbaikan</option>
                         <option>Rusak</option>
@@ -273,10 +273,10 @@
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Penanggung Jawab</label>
                 <select x-model="formInventaris.pj" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                     <option value="">Pilih Karyawan</option>
                     <template x-for="k in karyawan.filter(x => x.status === 'Aktif')" :key="k.id">
-                        <option :value="k.nama" x-text="k.nama"></option>
+                        <option :value="k.id" x-text="k.nama"></option>
                     </template>
                 </select>
             </div>
@@ -284,7 +284,7 @@
                 <button type="button" @click="showModalInventaris = false"
                         class="px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-100 rounded-xl font-medium transition-colors">Batal</button>
                 <button type="submit"
-                        class="px-5 py-2.5 text-sm bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-semibold transition-colors">Simpan</button>
+                        class="px-5 py-2.5 text-sm bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-semibold shadow-md shadow-blue-500/30 transition-all hover:-translate-y-0.5">Simpan</button>
             </div>
         </form>
     </div>
@@ -329,7 +329,7 @@
                     class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
                 <option value="">Pilih Karyawan</option>
                 <template x-for="k in karyawan.filter(x => x.status === 'Aktif')" :key="k.id">
-                    <option :value="k.nama" x-text="k.nama"></option>
+                    <option :value="k.id" x-text="k.nama"></option>
                 </template>
             </select>
         </div>
@@ -348,7 +348,7 @@
      class="fixed inset-0 z-50 hidden lg:flex items-center justify-center p-4 bg-black/50">
     <div @click.away="showModalOperasional = false"
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-         class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+         class="bg-white rounded-2xl shadow-2xl ring-1 ring-slate-100 w-full max-w-md p-6">
         <div class="flex items-center justify-between mb-5">
             <h4 class="text-lg font-bold text-gray-900" x-text="editingOperasional ? 'Edit Penugasan' : 'Tambah Penugasan'"></h4>
             <button @click="showModalOperasional = false" class="p-1.5 rounded-xl hover:bg-gray-100 text-gray-400 hover:text-gray-600">
@@ -358,18 +358,18 @@
         <form @submit.prevent="saveOperasional()" class="space-y-4">
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Pilih Teknisi</label>
-                <select x-model="formOperasional.teknisi" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                <select x-model="formOperasional.karyawan_id" required
+                        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                     <option value="">-- Pilih Teknisi --</option>
                     <template x-for="k in karyawan.filter(x => x.status === 'Aktif' && (x.jabatan === 'Teknisi FO' || x.jabatan === 'Teknisi Jaringan' || x.jabatan === 'Field Officer'))" :key="k.id">
-                        <option :value="k.nama" x-text="k.nama + ' (' + k.jabatan + ')'"></option>
+                        <option :value="k.id" x-text="k.nama + ' (' + k.jabatan + ')'"></option>
                     </template>
                 </select>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Jenis Pekerjaan</label>
                 <select x-model="formOperasional.jenis" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                        class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
                     <option>Pasang Baru</option>
                     <option>Troubleshooting</option>
                     <option>Maintenance</option>
@@ -378,22 +378,29 @@
             <div>
                 <label class="block text-xs font-semibold text-gray-600 mb-1.5">Lokasi / ODP</label>
                 <input x-model="formOperasional.lokasi" type="text" required placeholder="Contoh: ODP-RT05, Jl. Mawar No.12"
-                       class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
+                       class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
             </div>
-            <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1.5">Status Pekerjaan</label>
-                <select x-model="formOperasional.status" required
-                        class="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 outline-none transition">
-                    <option>Belum Dikerjakan</option>
-                    <option>Proses</option>
-                    <option>Selesai</option>
-                </select>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Tanggal</label>
+                    <input x-model="formOperasional.tanggal" type="date" required
+                           class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1.5">Status Pekerjaan</label>
+                    <select x-model="formOperasional.status" required
+                            class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-blue-400 outline-none transition">
+                        <option>Belum Dikerjakan</option>
+                        <option>Proses</option>
+                        <option>Selesai</option>
+                    </select>
+                </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" @click="showModalOperasional = false"
                         class="px-5 py-2.5 text-sm text-gray-600 hover:bg-gray-100 rounded-xl font-medium transition-colors">Batal</button>
                 <button type="submit"
-                        class="px-5 py-2.5 text-sm bg-gray-900 hover:bg-gray-800 text-white rounded-xl font-semibold transition-colors">Simpan</button>
+                        class="px-5 py-2.5 text-sm bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-semibold shadow-md shadow-blue-500/30 transition-all hover:-translate-y-0.5">Simpan</button>
             </div>
         </form>
     </div>
@@ -413,11 +420,11 @@
     <form @submit.prevent="saveOperasional()" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5">
         <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Teknisi</label>
-            <select x-model="formOperasional.teknisi" required
+            <select x-model="formOperasional.karyawan_id" required
                     class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
                 <option value="">-- Pilih Teknisi --</option>
                 <template x-for="k in karyawan.filter(x => x.status === 'Aktif' && (x.jabatan === 'Teknisi FO' || x.jabatan === 'Teknisi Jaringan' || x.jabatan === 'Field Officer'))" :key="k.id">
-                    <option :value="k.nama" x-text="k.nama + ' (' + k.jabatan + ')'"></option>
+                    <option :value="k.id" x-text="k.nama + ' (' + k.jabatan + ')'"></option>
                 </template>
             </select>
         </div>
@@ -435,14 +442,21 @@
             <input x-model="formOperasional.lokasi" type="text" required placeholder="ODP-RT05, Jl. Mawar No.12"
                    class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
         </div>
-        <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Status Pekerjaan</label>
-            <select x-model="formOperasional.status" required
-                    class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
-                <option>Belum Dikerjakan</option>
-                <option>Proses</option>
-                <option>Selesai</option>
-            </select>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tanggal</label>
+                <input x-model="formOperasional.tanggal" type="date" required
+                       class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Status Pekerjaan</label>
+                <select x-model="formOperasional.status" required
+                        class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm bg-slate-50 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+                    <option>Belum Dikerjakan</option>
+                    <option>Proses</option>
+                    <option>Selesai</option>
+                </select>
+            </div>
         </div>
         <div class="pt-2 pb-4">
             <button type="submit"
