@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import makeWASocket, {
     DisconnectReason,
     fetchLatestBaileysVersion,
@@ -15,6 +18,25 @@ import qrcodeTerminal from 'qrcode-terminal';
  * Jalankan sekali untuk scan QR dari nomor WA "admin" yang sudah
  * terdaftar di aplikasi. Sesi login tersimpan di folder auth/.
  */
+
+const here = dirname(fileURLToPath(import.meta.url));
+
+/** Muat KEY=VALUE dari berkas .env tanpa menimpa variabel yang sudah ada. */
+function loadEnvFile(path) {
+    if (!existsSync(path)) return;
+
+    for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
+        const match = line.match(/^\s*([A-Za-z0-9_]+)\s*=\s*(.*)\s*$/);
+        if (!match || line.trim().startsWith('#')) continue;
+
+        const [, key, raw] = match;
+        const value = raw.replace(/^["']|["']$/g, '');
+        if (!(key in process.env)) process.env[key] = value;
+    }
+}
+
+loadEnvFile(join(here, '..', '.env')); // .env Laravel (WA_BRIDGE_TOKEN)
+loadEnvFile(join(here, '.env'));       // opsi override khusus bridge
 
 const PERDATA_URL = process.env.PERDATA_URL || 'http://perdata.test/api/wa/inbound';
 const BRIDGE_TOKEN = process.env.WA_BRIDGE_TOKEN || '';
@@ -80,7 +102,8 @@ async function start() {
         }
 
         if (connection === 'open') {
-            console.log('Terhubung ke WhatsApp. Bot PERDATA siap. (Ctrl+C untuk berhenti)');
+            console.log(`Terhubung ke WhatsApp. Bot PERDATA siap. (Ctrl+C untuk berhenti)`);
+            console.log(`Webhook: ${PERDATA_URL} | Token: ${BRIDGE_TOKEN ? 'dimuat' : 'KOSONG'}`);
         }
 
         if (connection === 'close') {
